@@ -1,0 +1,240 @@
+.telemetry-dashboard {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.telemetry-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.telemetry-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.flight-mode-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.flight-mode-card .card-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.card-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  color: #333;
+}
+
+.flight-mode-card .card-header h3 {
+  color: white;
+}
+
+.card-icon {
+  font-size: 24px;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metric-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 8px 0;
+}
+
+.flight-mode-card .metric-value {
+  color: white;
+}
+
+.metric-label {
+  font-size: 14px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.flight-mode-card .metric-label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.metric-subvalue {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+.flight-mode-card .metric-subvalue {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.flight-mode-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  margin: 8px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.system-status {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 8px;
+}
+
+.heartbeat-active {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pulse-icon {
+  color: #4ade80;
+  animation: pulse 2s infinite;
+  font-size: 16px;
+}
+
+.battery-bar {
+  width: 100%;
+  height: 20px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.battery-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4ade80 0%, #22c55e 100%);
+  transition: width 0.3s ease;
+  border-radius: 10px;
+}
+
+.gps-coords {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gps-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.gps-item:last-child {
+  border-bottom: none;
+}
+
+.gps-label {
+  font-weight: 600;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.gps-value {
+  font-weight: 600;
+  color: #1f2937;
+  font-size: 16px;
+  font-family: 'Courier New', monospace;
+}
+
+.attitude-values {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.attitude-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 8px;
+}
+
+.attitude-label {
+  font-weight: 600;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.attitude-value {
+  font-weight: 700;
+  color: #1f2937;
+  font-size: 16px;
+  font-family: 'Courier New', monospace;
+}
+
+.chart-container {
+  margin-top: 20px;
+}
+
+.chart-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.chart-content {
+  padding: 20px 0;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .telemetry-dashboard {
+    padding: 10px;
+  }
+  
+  .metric-value {
+    font-size: 24px;
+  }
+}
+
